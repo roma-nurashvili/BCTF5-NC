@@ -1,70 +1,91 @@
 ﻿Console.WriteLine("=== Exercise 10 ===");
 Console.WriteLine("\n");
 
-Console.WriteLine("Student Information System");
-Console.WriteLine("\n");
+Console.WriteLine("=== UNIVERSITY INFORMATION SYSTEM ===");
+Console.WriteLine("");
 
-bool active = true;
 List<string> students = new List<string>();
 List<int> scores = new List<int>();
 
+bool activeSystem = true;
+
 do
 {
+    Console.WriteLine("\n");
+
     Console.WriteLine("1. Student registration.");
-    Console.WriteLine("2. View the list of students.");
-    Console.WriteLine("3. View the student score.");
-    Console.WriteLine("4. Get the average score.");
+    Console.WriteLine("2. List of the students.");
+    Console.WriteLine("3. Student scores.");
+    Console.WriteLine("4. Average student score.");
     Console.WriteLine("5. Exit.");
+
     Console.WriteLine("");
 
-    Console.Write("Enter option from menu: ");
-    int opt = int.Parse(Console.ReadLine());
+    Console.Write("Select the option from menu: ");
+    int option = int.Parse(Console.ReadLine());
+    Console.WriteLine("\n");
 
-    switch(opt)
+    switch (option)
     {
         case 1:
             {
-                Console.WriteLine("=== STUDENT REGISTRATION === \n");
-
-                bool register = true;
-
+                bool registrationActive = true;
                 do
                 {
                     Console.Write("Enter the student name: ");
                     string name = Console.ReadLine();
-                    students.Add(name);
+
                     Console.Write("Enter the student score: ");
                     int score = int.Parse(Console.ReadLine());
-                    scores.Add(score);
-                    Console.WriteLine("\n");
-    
-                    Console.Write("new studenr registration? (y/n): ");
-                    string answer = Console.ReadLine();
-    
-                    switch(answer)
+
+                    if (score < 0 || score > 100)
                     {
-                        case "y":
-                            {
-                                register = true;
-                                break;
-                            }
-                        case "n":
-                            {
-                                register = false;
-                                break;
-                            }
-                        default:
-                            {
-                                throw new ArgumentException("Invalid Selection.");
-                            }
+                        Console.WriteLine("Invalid score! Enter the valid score!");
                     }
-                } while (register);
+                    else
+                    {
+                        students.Add(name);
+                        scores.Add(score);
+
+                        bool newReg = true;
+
+                        while (newReg)
+                        {
+                            Console.Write("NEW REGISTRATION? (y/n): ");
+                            string answer = Console.ReadLine();
+
+                            switch (answer)
+                            {
+                                case "y":
+                                    {
+                                        newReg = false;
+                                        break;
+                                    }
+                                case "n":
+                                    {
+                                        newReg = false;
+                                        registrationActive = false;
+                                        break;
+                                    }
+                                default:
+                                    {
+                                        newReg = true;
+                                        break;
+                                    }
+                            }
+                        }
+                    }
+
+                } while (registrationActive);
 
                 break;
             }
+
         case 2:
             {
-                Console.WriteLine("=== STUDENT LIST === \n");
+                Console.WriteLine("=== STUDENT LIST ===");
+                Console.WriteLine("");
+
 
                 foreach (var student in students)
                 {
@@ -73,21 +94,42 @@ do
 
                 break;
             }
+
         case 3:
             {
-                foreach (var student in students)
+                Console.WriteLine("=== STUDENT SCORES ===");
+                Console.WriteLine("");
+
+
+                foreach (var score in scores)
                 {
-                    for (int i = 1; i <= students.Count; i++)
-                    {
-                        foreach (var score in scores)
-                        {
-                            Console.WriteLine($"{i}. {student}: {score}/100.");
-                        }
-                    }
+                    Console.WriteLine(score);
                 }
 
                 break;
             }
-    }
 
-} while (active);
+        case 4:
+            {
+                int totalScore = 0;
+
+                foreach (var score in scores)
+                {
+                    totalScore += score;
+                }
+
+                int averageScore = totalScore / scores.Count;
+
+                Console.WriteLine($"Average Score: {averageScore}");
+
+                break;
+            }
+        case 5:
+            {
+                Console.WriteLine("Exiting Program...");
+                activeSystem = false;
+
+                break;
+            }
+    }
+} while (activeSystem);
